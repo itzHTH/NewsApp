@@ -1,3 +1,4 @@
+import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:news/core/models/news_article_model.dart';
@@ -27,62 +28,55 @@ void main() {
   });
 
   group('getCategoryArticles', () {
-    test('emits [Loading, Loaded] when repository succeeds', () async {
-      when(
-        () => newsRepository.getEverything(any()),
-      ).thenAnswer((_) async => articles);
+    blocTest<CategoryCubit, CategoryState>(
+      'emits [Loading, Loaded] when repository succeeds',
+      setUp: () {
+        when(
+          () => newsRepository.getEverything(any()),
+        ).thenAnswer((_) async => articles);
+      },
+      build: () => cubit,
+      act: (cubit) => cubit.getCategoryArticles(),
+      expect: () => [
+        CategoryLoading(),
+        CategoryLoaded(categoryArticles: articles),
+      ],
+      verify: (_) {
+        verify(() => newsRepository.getEverything('general')).called(1);
+      },
+    );
 
-      final expectation = expectLater(
-        cubit.stream,
-        emitsInOrder([
-          CategoryLoading(),
-          CategoryLoaded(categoryArticles: articles),
-        ]),
-      );
+    blocTest<CategoryCubit, CategoryState>(
+      'emits [Loading, Error] when repository fails',
+      setUp: () {
+        when(
+          () => newsRepository.getEverything(any()),
+        ).thenThrow(Exception('Failed to fetch articles'));
+      },
+      build: () => cubit,
+      act: (cubit) => cubit.getCategoryArticles(),
+      expect: () => [
+        CategoryLoading(),
+        const CategoryError(message: 'Exception: Failed to fetch articles'),
+      ],
+      verify: (_) {
+        verify(() => newsRepository.getEverything('general')).called(1);
+      },
+    );
 
-      await cubit.getCategoryArticles();
-
-      await expectation;
-    });
-
-    test('emits [Loading, Error] when repository throws', () async {
-      when(
-        () => newsRepository.getEverything(any()),
-      ).thenThrow(Exception('boom'));
-
-      final expectation = expectLater(
-        cubit.stream,
-        emitsInOrder([
-          CategoryLoading(),
-          const CategoryError(message: 'Exception: boom'),
-        ]),
-      );
-
-      await cubit.getCategoryArticles();
-
-      await expectation;
-    });
-
-    test('uses "general" as the default category', () async {
-      when(
-        () => newsRepository.getEverything(any()),
-      ).thenAnswer((_) async => articles);
-
-      await cubit.getCategoryArticles();
-
-      verify(() => newsRepository.getEverything('general')).called(1);
-    });
-
-    test('passes the given category to the repository', () async {
-      when(
-        () => newsRepository.getEverything(any()),
-      ).thenAnswer((_) async => articles);
-
-      await cubit.getCategoryArticles(category: 'sports');
-
-      verify(() => newsRepository.getEverything('sports')).called(1);
-
-      verifyNoMoreInteractions(newsRepository);
-    });
+    blocTest<CategoryCubit, CategoryState>(
+      'uses "sports" to see if the category is passed correctly',
+      setUp: () {
+        when(
+          () => newsRepository.getEverything(any()),
+        ).thenAnswer((_) async => articles);
+      },
+      build: () => cubit,
+      act: (cubit) => cubit.getCategoryArticles(category: 'sports'),
+      verify: (_) {
+        verify(() => newsRepository.getEverything('sports')).called(1);
+        verifyNoMoreInteractions(newsRepository);
+      },
+    );
   });
 }
