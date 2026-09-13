@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:news/core/data/local/hive_helper.dart';
 import 'package:news/core/models/news_article_model.dart';
 import 'package:news/features/bookmark/models/bookmark_model.dart';
@@ -16,7 +15,7 @@ abstract class IBookmarkRepo {
 
   Future<void> clearBookmarks();
 
-  ValueListenable<LazyBox<dynamic>> getBookmarksListenable();
+  Listenable getBookmarksListenable();
 }
 
 class BookmarkRepoImpl implements IBookmarkRepo {
@@ -60,7 +59,7 @@ class BookmarkRepoImpl implements IBookmarkRepo {
   }
 
   @override
-  ValueListenable<LazyBox<dynamic>> getBookmarksListenable() {
+  Listenable getBookmarksListenable() {
     return _hiveHelper.getLazyBoxListenable();
   }
 }
