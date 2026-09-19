@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:news/core/data/local/hive_helper.dart';
+import 'package:news/core/repos/bookmark_repo.dart';
+import 'package:news/features/bookmark/cubit/bookmark/bookmark_cubit.dart';
 import 'package:news/features/bookmark/screens/bookmark_screen.dart';
 import 'package:news/features/home/screens/home_screen.dart';
 import 'package:news/features/search/screens/search_screen.dart';
@@ -28,7 +32,12 @@ class _MainScreenState extends State<MainScreen> {
         children: [
           const HomeScreen(),
           const SearchScreen(),
-          BookmarkScreen(isActive: _selectedIndex == 2),
+          BlocProvider(
+            create: (_) =>
+                BookmarkCubit(bookmarkRepo: BookmarkRepoImpl(HiveHelper()))
+                  ..getBookmarks(),
+            child: BookmarkScreen(isActive: _selectedIndex == 2),
+          ),
           const Center(child: Text("Profile Screen")),
         ],
       ),
