@@ -23,12 +23,11 @@ A modern, feature-rich news application built with **Flutter**, delivering real-
 ---
 
 ## 📸 Screenshots
-Home:
-<img width="220" height="460" alt="screenshot-2026-04-19_22 48 30 05" src="https://github.com/user-attachments/assets/57572cfc-ae42-4660-8e31-85d36279216a" />
-Bookmark:
-<img width="220" height="460" alt="screenshot-2026-04-19_22 48 39 537" src="https://github.com/user-attachments/assets/a5d31137-dca1-4719-99eb-ba30f6c8fcd5" />
-Search:
-<img width="220" height="460" alt="screenshot-2026-04-19_22 48 35 073" src="https://github.com/user-attachments/assets/52da0c29-a84b-425c-9a18-3159f159d8b5" />
+<p align="center">
+<img width="220" height="500" alt="screenshot-2026-04-19_22 48 30 05" src="https://github.com/user-attachments/assets/57572cfc-ae42-4660-8e31-85d36279216a" />
+<img width="220" height="500" alt="screenshot-2026-04-19_22 48 39 537" src="https://github.com/user-attachments/assets/a5d31137-dca1-4719-99eb-ba30f6c8fcd5" />
+<img width="220" height="500" alt="screenshot-2026-04-19_22 48 35 073" src="https://github.com/user-attachments/assets/52da0c29-a84b-425c-9a18-3159f159d8b5" />
+</p>
 
 ---
 
